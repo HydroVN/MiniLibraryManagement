@@ -1,0 +1,78 @@
+@model IEnumerable<MiniLibraryManagement.Models.Book>
+@{
+    ViewData["Title"] = "Quản lý Sách";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <p class="text-muted mb-0">Quản lý và cập nhật số lượng các đầu sách lưu hành trong thư viện.</p>
+    <a asp-action="Create" class="btn btn-primary btn-primary-custom rounded-pill">
+        <i class="bi bi-plus-circle me-1"></i> Thêm sách mới
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover table-custom align-middle mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 100px;">Ảnh bìa</th>
+                    <th>Thông tin sách</th>
+                    <th>Mã ISBN</th>
+                    <th>Thể loại</th>
+                    <th style="width: 150px;">Số bản sẵn có</th>
+                    <th style="width: 200px;" class="text-center">Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-journal-x fs-1"></i>
+                            <p class="mt-2 mb-0">Không tìm thấy đầu sách nào trong danh mục.</p>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var book in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="rounded-3 shadow-sm overflow-hidden d-flex align-items-center justify-content-center text-white" 
+                                     style="width: 50px; height: 70px; background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 0.6rem; padding: 2px; text-align: center;">
+                                    <i class="bi bi-book-half fs-4"></i>
+                                </div>
+                            </td>
+                            <td>
+                                <h6 class="fw-bold mb-0 text-dark">@book.Title</h6>
+                                <span class="small text-secondary">Tác giả: @(book.Author?.FullName ?? "Không rõ")</span>
+                            </td>
+                            <td class="font-monospace small">@book.ISBN</td>
+                            <td>
+                                <span class="badge bg-light text-primary border px-2.5 py-1">@(book.Category?.Name ?? "N/A")</span>
+                            </td>
+                            <td>
+                                <span class="fw-bold @(book.AvailableQuantity > 0 ? "text-success" : "text-danger")">@book.AvailableQuantity</span>
+                                <span class="text-muted small">/ @book.Quantity cuốn</span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group gap-1">
+                                    <a asp-action="Details" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-info rounded-pill px-3">
+                                        <i class="bi bi-eye"></i> Chi tiết
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

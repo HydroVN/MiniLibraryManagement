@@ -1,0 +1,103 @@
+@model IEnumerable<MiniLibraryManagement.Models.BorrowRecord>
+@{
+    ViewData["Title"] = "Lịch sử mượn trả thành viên";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill btn-sm px-3 mb-3">
+        <i class="bi bi-arrow-left"></i> Quay lại Danh sách độc giả
+    </a>
+    <h3 class="fw-bold mb-0">Lịch sử mượn sách của độc giả: @ViewBag.UserFullName</h3>
+    <p class="text-muted small">Tên tài khoản đăng nhập: @ViewBag.Username</p>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+    <div class="table-responsive">
+        <table class="table table-hover table-custom align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Danh sách sách mượn</th>
+                    <th>Ngày mượn</th>
+                    <th>Hạn trả</th>
+                    <th>Ngày trả thực tế</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-journal-x fs-1"></i>
+                            <p class="mt-2 mb-0">Thành viên này chưa thực hiện giao dịch mượn sách nào.</p>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var record in Model)
+                    {
+                        int lateDays = 0;
+                        var endDate = record.ActualReturnDate ?? DateTime.Now;
+                        if (endDate > record.DueDate)
+                        {
+                            lateDays = (endDate - record.DueDate).Days;
+                        }
+
+                        <tr>
+                            <td>
+                                <span class="font-monospace fw-bold text-secondary">#BR-@record.BorrowRecordId.ToString("D4")</span>
+                            </td>
+                            <td>
+                                <ul class="list-unstyled mb-0 ps-0">
+                                    @foreach (var detail in record.BorrowDetails)
+                                    {
+                                        <li class="fw-semibold text-dark">
+                                            <i class="bi bi-book-fill text-muted me-1 small"></i> @(detail.Book?.Title ?? "Tên sách")
+                                        </li>
+                                    }
+                                </ul>
+                            </td>
+                            <td class="small text-muted">@record.BorrowDate.ToString("yyyy-MM-dd")</td>
+                            <td class="small text-muted">@record.DueDate.ToString("yyyy-MM-dd")</td>
+                            <td class="small">
+                                @if (record.ActualReturnDate.HasValue)
+                                {
+                                    <span class="text-success fw-bold">@record.ActualReturnDate.Value.ToString("yyyy-MM-dd")</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted italic">Chưa trả sách</span>
+                                }
+                            </td>
+                            <td>
+                                @if (record.Status == "Returned")
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success px-2.5 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.65rem;">Đã trả</span>
+                                    @if (lateDays > 0)
+                                    {
+                                        <div class="text-danger small mt-1 font-monospace" style="font-size: 0.75rem;">Trả trễ @lateDays ngày</div>
+                                    }
+                                }
+                                else if (record.Status == "Overdue")
+                                {
+                                    <span class="badge bg-danger-subtle text-danger border border-danger px-2.5 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.65rem;">Quá hạn</span>
+                                    <div class="text-danger fw-bold mt-1 font-monospace" style="font-size: 0.75rem;">Trễ @lateDays ngày</div>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-primary-subtle text-primary border border-primary px-2.5 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.65rem;">Đang mượn</span>
+                                    @if (lateDays > 0)
+                                    {
+                                        <div class="text-danger fw-bold mt-1 font-monospace" style="font-size: 0.75rem;">Trễ @lateDays ngày</div>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

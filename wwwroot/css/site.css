@@ -1,0 +1,560 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-color: #4f46e5; /* Indigo */
+    --primary-hover: #4338ca;
+    --primary-light: rgba(79, 70, 229, 0.1);
+    --secondary-color: #1f2937; /* Màu chữ tiêu đề chính (tối) */
+    --accent-color: #06b6d4; /* Xanh ngọc */
+    --text-color: #374151; /* Chữ thường (tối) */
+    --text-muted: #6b7280; /* Chữ ghi chú phụ (xám trung bình) */
+    --bg-light: #f8fafc; /* Nền sáng chủ đạo */
+    --card-bg: #ffffff; /* Nền của thẻ card (trắng) */
+    --border-color: #e5e7eb; /* Đường viền xám sáng */
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 15px rgba(79, 70, 229, 0.15);
+    
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* Base reset cho nền sáng */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Custom Scrollbar cho nền sáng */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-light);
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Typography & Titles */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+.text-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.section-title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+.section-title.left::after {
+    left: 0;
+    transform: none;
+}
+
+/* Form Controls (Inputs, Selects, Textareas) sáng màu */
+.form-control, .form-select {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    transition: var(--transition-fast);
+}
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+    outline: none;
+}
+.form-control::placeholder {
+    color: #9ca3af !important;
+}
+.form-control:disabled, .form-control[readonly] {
+    background-color: #f3f4f6 !important;
+    border-color: #e5e7eb !important;
+    color: #6b7280 !important;
+}
+.input-group-text {
+    background-color: #f3f4f6 !important;
+    color: #4b5563 !important;
+    border: 1px solid #d1d5db !important;
+}
+
+/* Thẻ Form Check */
+.form-check-input {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+}
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Thanh điều hướng tối (Nền tối - Chữ sáng) */
+.navbar-custom {
+    background: #090d16;
+    border-bottom: 1px solid #1f2937;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    transition: var(--transition-fast);
+}
+.navbar-custom .navbar-brand {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.navbar-custom .navbar-brand i {
+    color: #818cf8;
+    text-shadow: 0 0 10px rgba(129, 140, 248, 0.3);
+}
+.navbar-custom .nav-link {
+    font-weight: 600;
+    color: #cbd5e1;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    transition: var(--transition-fast);
+}
+.navbar-custom .nav-link:hover, 
+.navbar-custom .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.navbar-custom .text-dark {
+    color: #ffffff !important; /* Tránh chữ đen trên thanh điều hướng tối */
+}
+.dropdown-menu {
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+}
+.dropdown-item {
+    color: #374151 !important;
+    transition: var(--transition-fast);
+}
+.dropdown-item:hover {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+}
+.dropdown-divider {
+    border-color: #e5e7eb !important;
+}
+
+/* Hero Section (Đăng nhập / Banner chính nền tối màu cao cấp) */
+.hero-section {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 0 6rem;
+    border-bottom: 1px solid #1e293b;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+    border-radius: 50%;
+}
+.hero-section .lead {
+    color: #cbd5e1;
+}
+.hero-section h1, .hero-section h2, .hero-section h3, .hero-section h4, .hero-section h5, .hero-section h6 {
+    color: #ffffff !important;
+}
+.hero-section .text-dark {
+    color: #ffffff !important; /* Chữ trắng ở vùng tối */
+}
+
+/* Thẻ Card sáng màu */
+.card-glass, .stat-card, .testimonial-card, .auth-container {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow var(--transition-normal);
+}
+.card-glass:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg), 0 10px 20px -10px rgba(79, 70, 229, 0.1);
+}
+
+/* Book Item Card sáng màu */
+.book-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background-color: var(--card-bg);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg), 0 10px 20px -10px rgba(79, 70, 229, 0.1);
+}
+.book-cover-container {
+    position: relative;
+    width: 100%;
+    padding-top: 140%;
+    background-color: #f3f4f6;
+    overflow: hidden;
+}
+.book-cover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.book-card:hover .book-cover-img {
+    transform: scale(1.05);
+}
+.book-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Nút bấm (Buttons) */
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    transition: var(--transition-fast);
+}
+.btn-primary-custom:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff;
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+}
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-width: 2px;
+    font-weight: 600;
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* Kiểu chữ liên kết */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+a:hover {
+    color: var(--accent-color);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animated-fade-in {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Danh sách nhóm (List Group) sáng màu */
+.list-group-item {
+    background-color: transparent !important;
+    color: #4b5563 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+.list-group-item:last-child {
+    border-bottom: none !important;
+}
+.list-group-item-action:hover {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+}
+.list-group-item.active {
+    background-color: rgba(79, 70, 229, 0.08) !important;
+    color: var(--primary-color) !important;
+    border-left: 4px solid var(--primary-color) !important;
+}
+
+/* Phản hồi (Testimonials) */
+.testimonial-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Thống kê (Stat Counters) */
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+.stat-label {
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* Cấu trúc Layout Admin (Nền bên tối màu - Nội dung sáng màu) */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+.admin-sidebar {
+    width: 260px;
+    background-color: #090d16;
+    color: #cbd5e1;
+    flex-shrink: 0;
+    border-right: 1px solid #1f2937;
+    z-index: 1000;
+}
+.admin-sidebar .sidebar-heading {
+    padding: 1.5rem 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    border-bottom: 1px solid #1f2937;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.admin-sidebar .list-group-item {
+    background: transparent !important;
+    color: #94a3b8 !important;
+    border: none !important;
+    padding: 0.85rem 1.5rem !important;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition-fast);
+}
+.admin-sidebar .list-group-item:hover,
+.admin-sidebar .list-group-item.active {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    border-left: 4px solid var(--primary-color) !important;
+}
+.admin-sidebar .text-dark {
+    color: #ffffff !important; /* Chữ trắng ở thanh bên tối */
+}
+.admin-content {
+    flex-grow: 1;
+    background-color: var(--bg-light);
+    padding: 2rem;
+}
+
+/* Bảng dữ liệu sáng màu (Data Tables) */
+.table-custom {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.table-custom th {
+    background-color: #f3f4f6 !important;
+    color: #1f2937 !important;
+    font-weight: 700;
+    border-bottom: 2px solid #e5e7eb !important;
+}
+.table-custom td {
+    border-bottom: 1px solid #e5e7eb !important;
+    color: #4b5563 !important;
+}
+.table-hover tbody tr:hover {
+    background-color: #f9fafb !important;
+}
+
+/* Hộp thoại Modal (Modals) sáng màu */
+.modal-content {
+    background-color: #ffffff !important;
+    color: #374151 !important;
+    border: 1px solid #e5e7eb !important;
+}
+.modal-header {
+    border-bottom: 1px solid #e5e7eb !important;
+}
+.modal-footer {
+    border-top: 1px solid #e5e7eb !important;
+}
+.modal-content .text-dark {
+    color: #1f2937 !important; /* Giữ chữ màu tối trong modal trắng */
+}
+
+/* Phân trang (Pagination) */
+.page-link {
+    background-color: #ffffff !important;
+    border-color: #d1d5db !important;
+    color: #4b5563 !important;
+}
+.page-link:hover {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+}
+.page-item.active .page-link {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+.page-item.disabled .page-link {
+    background-color: #f9fafb !important;
+    border-color: #e5e7eb !important;
+    color: #9ca3af !important;
+}
+
+/* Chân trang tối màu (Footer - Nền tối - Chữ sáng) */
+.footer-custom {
+    background-color: #090d16;
+    color: #94a3b8;
+    padding: 4rem 0 2rem;
+    border-top: 1px solid #1f2937;
+}
+.footer-custom h5 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+.footer-custom a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+.footer-custom a:hover {
+    color: #ffffff;
+}
+.footer-custom .text-dark {
+    color: #ffffff !important; /* Chữ trắng ở chân trang tối */
+}
+
+/* Thông báo (Toasts) */
+.toast {
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    color: #1f2937 !important;
+}
+
+/* Trang Chi tiết Sách */
+.book-details-img {
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 300px;
+    object-fit: cover;
+}
+.details-label {
+    font-weight: 700;
+    color: #1f2937;
+    width: 150px;
+    display: inline-block;
+}
+
+/* Tiện ích nền phụ cho các lớp Bootstrap */
+.bg-light {
+    background-color: var(--bg-light) !important;
+}
+.bg-white {
+    background-color: var(--card-bg) !important;
+}
+.text-dark {
+    color: #1f2937 !important;
+}
+.text-secondary {
+    color: #4b5563 !important;
+}
+.border-bottom {
+    border-bottom: 1px solid #e5e7eb !important;
+}
+.bg-light-subtle {
+    background-color: #f3f4f6 !important;
+}
+.border-top {
+    border-top: 1px solid #e5e7eb !important;
+}
+
+/* Ghi đè để chống việc chữ đen trên nền tối */
+.navbar-custom .text-dark, 
+.admin-sidebar .text-dark,
+.footer-custom .text-dark,
+.hero-section .text-dark {
+    color: #ffffff !important;
+}
+
+.navbar-custom .text-muted, 
+.admin-sidebar .text-muted,
+.footer-custom .text-muted,
+.hero-section .text-muted {
+    color: #94a3b8 !important;
+}

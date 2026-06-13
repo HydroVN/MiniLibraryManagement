@@ -1,0 +1,87 @@
+@model IEnumerable<MiniLibraryManagement.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Quản lý Độc giả";
+}
+
+<p class="text-muted mb-4">Giám sát tài khoản độc giả thư viện, kiểm tra lịch sử mượn trả và kích hoạt/tạm khóa tài khoản.</p>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+    <div class="table-responsive">
+        <table class="table table-hover table-custom align-middle mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">ID</th>
+                    <th>Họ và tên</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Địa chỉ Email</th>
+                    <th>Trạng thái</th>
+                    <th style="width: 280px;" class="text-center">Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-people fs-1"></i>
+                            <p class="mt-2 mb-0">Không tìm thấy tài khoản người dùng nào.</p>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var user in Model)
+                    {
+                        bool isSelf = user.UserName == User.Identity?.Name;
+                        <tr>
+                            <td class="font-monospace fw-bold text-secondary">#@user.Id.ToString("D4")</td>
+                            <td class="fw-bold text-dark">@user.FullName</td>
+                            <td class="text-secondary small">@@@user.UserName</td>
+                            <td class="small">@user.Email</td>
+                            <td>
+                                @if (user.IsLocked)
+                                {
+                                    <span class="badge bg-danger-subtle text-danger border border-danger px-2.5 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.65rem;">Tạm khóa</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success px-2.5 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.65rem;">Hoạt động</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center align-items-center gap-1">
+                                    <a asp-action="History" asp-route-id="@user.Id" class="btn btn-sm btn-outline-info rounded-pill px-3">
+                                        <i class="bi bi-clock-history"></i> Lịch sử
+                                    </a>
+
+                                    @if (isSelf)
+                                    {
+                                        <button class="btn btn-sm btn-secondary rounded-pill px-3" disabled title="Bạn không thể tự khóa tài khoản của mình">
+                                            <i class="bi bi-lock"></i> Khóa
+                                        </button>
+                                    }
+                                    else if (user.IsLocked)
+                                    {
+                                        <form asp-action="Unlock" asp-route-id="@user.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                                                <i class="bi bi-unlock"></i> Mở khóa
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Lock" asp-route-id="@user.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                                <i class="bi bi-lock"></i> Khóa
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

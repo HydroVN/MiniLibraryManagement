@@ -1,0 +1,125 @@
+@model IEnumerable<MiniLibraryManagement.Models.BorrowRecord>
+@{
+    ViewData["Title"] = "Lịch sử mượn sách";
+}
+
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- Sidebar Navigation -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                <div class="list-group list-group-flush gap-1">
+                    <a asp-action="Index" class="list-group-item list-group-item-action border-0 rounded-3 py-2 px-3 fw-semibold text-muted" style="background: none; color: inherit;">
+                        <i class="bi bi-person-circle me-2"></i> Thông tin tài khoản
+                    </a>
+                    <a asp-action="BorrowHistory" class="list-group-item list-group-item-action border-0 rounded-3 py-2 px-3 fw-semibold active bg-primary-subtle text-primary" style="background: none; color: inherit;">
+                        <i class="bi bi-clock-history me-2"></i> Lịch sử mượn sách
+                    </a>
+                    <a asp-action="ChangePassword" class="list-group-item list-group-item-action border-0 rounded-3 py-2 px-3 fw-semibold text-muted" style="background: none; color: inherit;">
+                        <i class="bi bi-shield-lock me-2"></i> Đổi mật khẩu
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Content -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <h3 class="fw-bold mb-4 text-dark"><i class="bi bi-clock-history text-primary me-2"></i> Lịch sử mượn sách</h3>
+
+                @if (Model == null || !Model.Any())
+                {
+                    <div class="text-center py-5 text-muted border border-dashed rounded-3">
+                        <i class="bi bi-journal-x" style="font-size: 3.5rem;"></i>
+                        <h5 class="fw-bold mt-3">Không tìm thấy lịch sử mượn</h5>
+                        <p class="small text-muted mb-3">Bạn chưa thực hiện giao dịch mượn sách nào tại thư viện của chúng tôi.</p>
+                        <a asp-controller="Catalog" asp-action="Index" class="btn btn-primary btn-sm btn-primary-custom">
+                            Đến Danh mục sách
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Mã phiếu</th>
+                                    <th>Sách mượn</th>
+                                    <th>Ngày mượn</th>
+                                    <th>Hạn trả</th>
+                                    <th>Ngày trả thực tế</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var record in Model)
+                                {
+                                    int lateDays = 0;
+                                    var endDate = record.ActualReturnDate ?? DateTime.Now;
+                                    if (endDate > record.DueDate)
+                                    {
+                                        lateDays = (endDate - record.DueDate).Days;
+                                    }
+
+                                    <tr>
+                                        <td>
+                                            <span class="font-monospace fw-bold text-secondary">#BR-@record.BorrowRecordId.ToString("D4")</span>
+                                        </td>
+                                        <td>
+                                            <ul class="list-unstyled mb-0 ps-0">
+                                                @foreach (var detail in record.BorrowDetails)
+                                                {
+                                                    <li>
+                                                        <a asp-controller="Catalog" asp-action="Details" asp-route-id="@detail.BookId" class="text-decoration-none fw-semibold">
+                                                            <i class="bi bi-book me-1 text-muted"></i> @(detail.Book?.Title ?? "Tên sách")
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </td>
+                                        <td class="small text-muted">@record.BorrowDate.ToString("yyyy-MM-dd")</td>
+                                        <td class="small text-muted">@record.DueDate.ToString("yyyy-MM-dd")</td>
+                                        <td class="small">
+                                            @if (record.ActualReturnDate.HasValue)
+                                            {
+                                                <span class="text-success fw-semibold">@record.ActualReturnDate.Value.ToString("yyyy-MM-dd")</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted italic">Chưa trả sách</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (record.Status == "Returned")
+                                            {
+                                                <span class="badge bg-success-subtle text-success border border-success px-2.5 py-1 rounded-pill fw-bold text-uppercase small" style="font-size: 0.7rem;">Đã trả</span>
+                                                @if (lateDays > 0)
+                                                {
+                                                    <div class="text-danger small mt-1 font-monospace" style="font-size: 0.75rem;">Trả trễ @lateDays ngày</div>
+                                                }
+                                            }
+                                            else if (record.Status == "Overdue")
+                                            {
+                                                <span class="badge bg-danger-subtle text-danger border border-danger px-2.5 py-1 rounded-pill fw-bold text-uppercase small" style="font-size: 0.7rem;">Quá hạn</span>
+                                                <div class="text-danger fw-semibold mt-1 font-monospace" style="font-size: 0.75rem;">Trễ @lateDays ngày</div>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-primary-subtle text-primary border border-primary px-2.5 py-1 rounded-pill fw-bold text-uppercase small" style="font-size: 0.7rem;">Đang mượn</span>
+                                                @if (lateDays > 0)
+                                                {
+                                                    <div class="text-danger fw-semibold mt-1 font-monospace" style="font-size: 0.75rem;">Trễ @lateDays ngày</div>
+                                                }
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,93 @@
+@model MiniLibraryManagement.Models.Book
+@{
+    ViewData["Title"] = "Chỉnh sửa sách";
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+    <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-pencil-square text-primary me-2"></i> Chỉnh sửa thông tin Sách</h4>
+    
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small" role="alert"></div>
+        <input type="hidden" asp-for="BookId" />
+        <input type="hidden" asp-for="CoverImage" />
+        <input type="hidden" asp-for="CreatedDate" />
+
+        <div class="row g-3 mb-4">
+            <!-- Title -->
+            <div class="col-md-8">
+                <label asp-for="Title" class="form-label fw-bold small text-dark"></label>
+                <input asp-for="Title" class="form-control" required />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <!-- ISBN -->
+            <div class="col-md-4">
+                <label asp-for="ISBN" class="form-label fw-bold small text-dark"></label>
+                <input asp-for="ISBN" class="form-control" required />
+                <span asp-validation-for="ISBN" class="text-danger small"></span>
+            </div>
+
+            <!-- Author selection -->
+            <div class="col-md-4">
+                <label asp-for="AuthorId" class="form-label fw-bold small text-dark"></label>
+                <select asp-for="AuthorId" class="form-select" asp-items="ViewBag.AuthorId" required></select>
+                <span asp-validation-for="AuthorId" class="text-danger small"></span>
+            </div>
+
+            <!-- Category selection -->
+            <div class="col-md-4">
+                <label asp-for="CategoryId" class="form-label fw-bold small text-dark"></label>
+                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId" required></select>
+                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+            </div>
+
+            <!-- Publisher selection -->
+            <div class="col-md-4">
+                <label asp-for="PublisherId" class="form-label fw-bold small text-dark"></label>
+                <select asp-for="PublisherId" class="form-select" asp-items="ViewBag.PublisherId" required></select>
+                <span asp-validation-for="PublisherId" class="text-danger small"></span>
+            </div>
+
+            <!-- Publication Year -->
+            <div class="col-md-4">
+                <label asp-for="PublicationYear" class="form-label fw-bold small text-dark"></label>
+                <input asp-for="PublicationYear" type="number" class="form-control" required />
+                <span asp-validation-for="PublicationYear" class="text-danger small"></span>
+            </div>
+
+            <!-- Quantity -->
+            <div class="col-md-4">
+                <label asp-for="Quantity" class="form-label fw-bold small text-dark"></label>
+                <input asp-for="Quantity" type="number" class="form-control" required />
+                <span asp-validation-for="Quantity" class="text-danger small"></span>
+            </div>
+
+            <!-- Book Cover Image File -->
+            <div class="col-md-4">
+                <label for="coverImageFile" class="form-label fw-bold small text-dark">Thay đổi file ảnh bìa</label>
+                <input type="file" name="coverImageFile" id="coverImageFile" class="form-control" accept="image/*" />
+                <small class="form-text text-muted">Tải lên file mới để thay đổi ảnh bìa sách.</small>
+            </div>
+
+            <!-- Description -->
+            <div class="col-12">
+                <label asp-for="Description" class="form-label fw-bold small text-dark"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-primary-custom">
+                <i class="bi bi-save me-1"></i> Lưu thay đổi
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                Hủy bỏ
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

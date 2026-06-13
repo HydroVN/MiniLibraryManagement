@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Thư viện Mini</title>
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom site.css -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Thanh điều hướng (Navigation Bar) -->
+    <nav class="navbar navbar-expand-lg navbar-custom py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-book-half"></i>
+                <span>Thư viện Mini</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Bật/Tắt điều hướng">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 mt-2 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">
+                            <i class="bi bi-house-door me-1"></i> Trang chủ
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Catalog" ? "active" : "")" asp-area="" asp-controller="Catalog" asp-action="Index">
+                            <i class="bi bi-grid-3x3-gap me-1"></i> Danh mục sách
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Privacy">
+                            <i class="bi bi-shield-check me-1"></i> Chính sách bảo mật
+                        </a>
+                    </li>
+                </ul>
+                <!-- Đăng nhập / Đăng ký partial -->
+                <partial name="_LoginPartial" />
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nội dung chính -->
+    <main role="main" class="pb-5">
+        @RenderBody()
+    </main>
+
+    <!-- Thông báo nổi (Toast Notifications) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="toast show border-0 align-items-center text-white bg-success" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4000">
+                <div class="d-flex">
+                    <div class="toast-body d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill fs-5"></i>
+                        <span>@TempData["SuccessMessage"]</span>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng"></button>
+                </div>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="toast show border-0 align-items-center text-white bg-danger" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+                <div class="d-flex">
+                    <div class="toast-body d-flex align-items-center gap-2">
+                        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                        <span>@TempData["ErrorMessage"]</span>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng"></button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="d-flex align-items-center gap-2 text-white">
+                        <i class="bi bi-book-half text-primary"></i> Thư viện Mini
+                    </h5>
+                    <p class="small text-muted mt-3">
+                        Hệ thống thư viện hiện đại được thiết kế để chuẩn hóa việc quản lý danh mục sách, thông tin tác giả, nhà xuất bản và quản lý quy trình mượn trả sách hiệu quả.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Khám phá</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a asp-controller="Catalog" asp-action="Index">Tìm kiếm sách</a></li>
+                        <li><a asp-controller="Home" asp-action="Index">Sách nổi bật</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Thành viên</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a asp-controller="Profile" asp-action="Index">Trang cá nhân</a></li>
+                        <li><a asp-controller="Profile" asp-action="BorrowHistory">Lịch sử mượn</a></li>
+                        <li><a asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Liên hệ nhanh</h5>
+                    <p class="small text-muted"><i class="bi bi-geo-alt me-2 text-primary"></i> Số 123 Đường Học Thuật, TP. Trí Thức</p>
+                    <p class="small text-muted"><i class="bi bi-envelope me-2 text-primary"></i> ho-tro@thuvien.com</p>
+                    <p class="small text-muted"><i class="bi bi-telephone me-2 text-primary"></i> +84 (24) 3456-7890</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p class="small text-muted mb-0">&copy; @DateTime.Now.Year - Thư viện Mini. Hệ thống đã đăng ký bản quyền.</p>
+                <div class="d-flex gap-3 text-muted">
+                    <a href="#" class="fs-5"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="fs-5"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="fs-5"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="fs-5"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <script>
+        $(document).ready(function() {
+            setTimeout(function() {
+                $('.toast').toast('hide');
+            }, 4000);
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

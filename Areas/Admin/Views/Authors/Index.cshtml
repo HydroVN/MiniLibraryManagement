@@ -1,0 +1,62 @@
+@model IEnumerable<MiniLibraryManagement.Models.Author>
+@{
+    ViewData["Title"] = "Quản lý Tác giả";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="text-muted mb-0">Quản lý lý lịch các tác giả và điều phối sách liên quan.</p>
+    <a asp-action="Create" class="btn btn-primary btn-primary-custom rounded-pill">
+        <i class="bi bi-plus-circle me-1"></i> Thêm tác giả
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover table-custom align-middle mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">ID</th>
+                    <th style="width: 200px;">Họ và tên</th>
+                    <th>Tiểu sử tóm tắt</th>
+                    <th style="width: 150px;">Ngày sinh</th>
+                    <th style="width: 200px;" class="text-center">Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-person-lines-fill fs-1"></i>
+                            <p class="mt-2 mb-0">Không tìm thấy tác giả nào trong cơ sở dữ liệu.</p>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var author in Model)
+                    {
+                        <tr>
+                            <td class="font-monospace fw-bold text-secondary">#@author.AuthorId.ToString("D3")</td>
+                            <td class="fw-bold text-dark text-nowrap">@author.FullName</td>
+                            <td class="text-muted small">@(author.Biography ?? "Chưa có thông tin tiểu sử.")</td>
+                            <td class="text-secondary small">
+                                @(author.BirthDate.HasValue ? author.BirthDate.Value.ToString("yyyy-MM-dd") : "N/A")
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group gap-1">
+                                    <a asp-action="Edit" asp-route-id="@author.AuthorId" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@author.AuthorId" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

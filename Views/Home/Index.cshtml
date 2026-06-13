@@ -1,0 +1,244 @@
+@model MiniLibraryManagement.Models.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<!-- Hero Banner -->
+<section class="hero-section mb-5">
+    <div class="container text-center text-lg-start">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 animated-fade-in">
+                <span class="badge bg-primary px-3 py-2 rounded-pill mb-3 uppercase fw-bold tracking-wider">Chào mừng đến với Thư viện Thế hệ mới</span>
+                <h1 class="display-3 fw-extrabold text-white mb-4">Cổng thông tin mở tới kho tàng <span class="text-gradient">Tri thức</span></h1>
+                <p class="lead mb-4 opacity-90">
+                    Khám phá hàng ngàn cuốn sách lập trình, tài liệu tham khảo, tiểu thuyết cổ điển, lịch sử khoa học và hồi ký giá trị. Đăng ký mượn sách, tra cứu mục lục trực tuyến dễ dàng và tiện lợi.
+                </p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+                    <a asp-controller="Catalog" asp-action="Index" class="btn btn-primary-custom btn-lg py-3 px-4 shadow-lg d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-compass"></i> Tra cứu danh mục sách
+                    </a>
+                    @if (!User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg py-3 px-4 d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-person-plus"></i> Đăng ký thành viên ngay
+                        </a>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block animated-fade-in" style="animation-delay: 0.2s;">
+                <div class="position-relative">
+                    <div class="bg-white rounded-4 shadow-lg p-4 rotate-3d" style="transform: rotate(-5deg) translateY(10px); z-index: 2; max-width: 380px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.2);">
+                        <div class="d-flex gap-3 align-items-center mb-3">
+                            <i class="bi bi-bookmark-star-fill text-warning fs-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-0">Sách khuyên đọc</h6>
+                                <small class="text-muted">Đề xuất từ ban biên tập</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div style="width: 100px; height: 140px; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); border-radius: 8px;" class="d-flex align-items-center justify-content-center text-white p-2 text-center">
+                                <i class="bi bi-book fs-1"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Clean Code</h6>
+                                <p class="small text-muted mb-2">Tác giả: Robert C. Martin</p>
+                                <span class="badge bg-success-subtle text-success px-2 py-1">Sẵn có</span>
+                                <p class="small text-muted mt-2 mb-0">Học các nguyên tắc thiết kế mã nguồn sạch hiệu quả.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Area -->
+<section class="container mb-5">
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card shadow-sm border-0 h-100 d-flex flex-column justify-content-center">
+                <div class="stat-number">@(Model.Statistics.ContainsKey("TotalBooks") ? Model.Statistics["TotalBooks"] : 0)</div>
+                <div class="stat-label">Tổng đầu sách</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card shadow-sm border-0 h-100 d-flex flex-column justify-content-center">
+                <div class="stat-number">@(Model.Statistics.ContainsKey("TotalCategories") ? Model.Statistics["TotalCategories"] : 0)</div>
+                <div class="stat-label">Thể loại / Danh mục</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card shadow-sm border-0 h-100 d-flex flex-column justify-content-center">
+                <div class="stat-number">@(Model.Statistics.ContainsKey("TotalUsers") ? Model.Statistics["TotalUsers"] : 0)</div>
+                <div class="stat-label">Độc giả tích cực</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card shadow-sm border-0 h-100 d-flex flex-column justify-content-center">
+                <div class="stat-number">@(Model.Statistics.ContainsKey("ActiveBorrows") ? Model.Statistics["ActiveBorrows"] : 0)</div>
+                <div class="stat-label">Lượt mượn hoạt động</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Books Section -->
+<section class="container mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <span class="text-primary fw-bold text-uppercase small tracking-wider">Lựa chọn hàng đầu</span>
+            <h2 class="fw-bold mb-0">Sách nổi bật mới nhất</h2>
+        </div>
+        <a asp-controller="Catalog" asp-action="Index" class="btn btn-outline-primary rounded-pill fw-semibold px-4">
+            Xem tất cả <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @if (Model.FeaturedBooks == null || !Model.FeaturedBooks.Any())
+        {
+            <div class="col-12 text-center py-4 text-muted">
+                <i class="bi bi-journals fs-1 mb-2"></i>
+                <p>Chưa có sách nổi bật nào được cập nhật.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var book in Model.FeaturedBooks)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="book-card shadow-sm">
+                        <div class="book-cover-container">
+                            <div class="d-flex flex-column align-items-center justify-content-center h-100 w-100 p-3 text-center text-white" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); position: absolute; top:0; left:0;">
+                                <i class="bi bi-book-half mb-3" style="font-size: 3rem; text-shadow: 0 4px 6px rgba(0,0,0,0.15);"></i>
+                                <h6 class="fw-bold mb-1 lh-sm" style="font-size: 0.95rem;">@book.Title</h6>
+                                <small class="opacity-75" style="font-size: 0.75rem;">@book.Author?.FullName</small>
+                            </div>
+                            <span class="badge @(book.AvailableQuantity > 0 ? "bg-success" : "bg-danger") book-badge">
+                                @(book.AvailableQuantity > 0 ? "Sẵn có" : "Tạm hết")
+                            </span>
+                        </div>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <span class="text-muted small mb-1">@book.Category?.Name</span>
+                            <h6 class="fw-bold mb-1 text-truncate"><a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="text-dark text-decoration-none">@book.Title</a></h6>
+                            <p class="small text-muted mb-3">Tác giả: @book.Author?.FullName</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="small text-secondary fw-semibold">Sẵn có: @book.AvailableQuantity/@book.Quantity</span>
+                                <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-primary border-2 fw-bold rounded-pill px-3">
+                                    Chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<!-- Popular Books Section -->
+<section class="bg-light-subtle py-5 border-top border-bottom mb-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="text-primary fw-bold text-uppercase small tracking-wider">Đọc nhiều nhất</span>
+                <h2 class="fw-bold mb-0">Sách mượn phổ biến</h2>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @if (Model.PopularBooks == null || !Model.PopularBooks.Any())
+            {
+                <div class="col-12 text-center py-4 text-muted">
+                    <i class="bi bi-journals fs-1 mb-2"></i>
+                    <p>Chưa có sách mượn phổ biến nào.</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var book in Model.PopularBooks)
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="book-card shadow-sm bg-white">
+                            <div class="book-cover-container">
+                                <div class="d-flex flex-column align-items-center justify-content-center h-100 w-100 p-3 text-center text-white" style="background: linear-gradient(135deg, #06b6d4 0%, #4f46e5 100%); position: absolute; top:0; left:0;">
+                                    <i class="bi bi-fire mb-3 text-warning" style="font-size: 3rem; text-shadow: 0 4px 6px rgba(0,0,0,0.15);"></i>
+                                    <h6 class="fw-bold mb-1 lh-sm" style="font-size: 0.95rem;">@book.Title</h6>
+                                    <small class="opacity-75" style="font-size: 0.75rem;">@book.Author?.FullName</small>
+                                </div>
+                                <span class="badge @(book.AvailableQuantity > 0 ? "bg-success" : "bg-danger") book-badge">
+                                    @(book.AvailableQuantity > 0 ? "Sẵn có" : "Tạm hết")
+                                </span>
+                            </div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <span class="text-muted small mb-1">@book.Category?.Name</span>
+                                <h6 class="fw-bold mb-1 text-truncate"><a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="text-dark text-decoration-none">@book.Title</a></h6>
+                                <p class="small text-muted mb-3">Tác giả: @book.Author?.FullName</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center">
+                                    <span class="small text-secondary fw-semibold">Sẵn có: @book.AvailableQuantity/@book.Quantity</span>
+                                    <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-primary border-2 fw-bold rounded-pill px-3">
+                                        Chi tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="container mb-5">
+    <div class="text-center mb-5">
+        <span class="text-primary fw-bold text-uppercase small tracking-wider">Phản hồi của độc giả</span>
+        <h2 class="fw-bold">Bạn đọc nói gì về chúng tôi</h2>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="testimonial-card h-100 d-flex flex-column justify-content-between">
+                <p class="text-muted italic mb-4">
+                    "Hệ thống thư viện trực tuyến này thực sự là một người bạn đồng hành đắc lực cho việc nghiên cứu và học tập của tôi ở trường đại học. Việc tra cứu sách và kiểm tra hạn trả cực kỳ nhanh chóng và rõ ràng."
+                </p>
+                <div class="testimonial-user">
+                    <div class="testimonial-avatar">HA</div>
+                    <div>
+                        <h6 class="fw-bold mb-0">Hương Giang</h6>
+                        <small class="text-muted">Sinh viên Công nghệ thông tin</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="testimonial-card h-100 d-flex flex-column justify-content-between">
+                <p class="text-muted italic mb-4">
+                    "Tôi cực kỳ ấn tượng với mục sách lập trình chuyên sâu. Đối với một lập trình viên trẻ như tôi, việc tiếp cận dễ dàng với các tác phẩm của Martin Fowler hay Robert C. Martin đã nâng tầm kỹ năng của tôi rất nhiều."
+                </p>
+                <div class="testimonial-user">
+                    <div class="testimonial-avatar">MT</div>
+                    <div>
+                        <h6 class="fw-bold mb-0">Minh Tuấn</h6>
+                        <small class="text-muted">Kỹ sư phần mềm</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="testimonial-card h-100 d-flex flex-column justify-content-between">
+                <p class="text-muted italic mb-4">
+                    "Giao diện trực quan đẹp mắt, chức năng tìm kiếm tối ưu. Ban quản trị và các thủ thư thư viện hỗ trợ ghi nhận mượn trả cực kỳ bài bản và chuyên nghiệp. Tôi đánh giá cao giải pháp quản lý này."
+                </p>
+                <div class="testimonial-user">
+                    <div class="testimonial-avatar">QL</div>
+                    <div>
+                        <h6 class="fw-bold mb-0">Quốc Lâm</h6>
+                        <small class="text-muted">Trưởng Ban Đọc</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

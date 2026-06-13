@@ -1,0 +1,211 @@
+@{
+    ViewData["Title"] = "Tổng quan Thư viện";
+    var stats = ViewBag.Stats as Dictionary<string, int> ?? new Dictionary<string, int>();
+    var activities = ViewBag.RecentActivities as IEnumerable<object> ?? new List<object>();
+    var categoryStats = ViewBag.BooksPerCategory as Dictionary<string, int> ?? new Dictionary<string, int>();
+    var statusStats = ViewBag.BorrowStatus as Dictionary<string, int> ?? new Dictionary<string, int>();
+}
+
+<!-- Metrics Grid -->
+<div class="row g-4 mb-5">
+    <div class="col-xl-3 col-sm-6">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-bold text-uppercase">Tổng số đầu sách</span>
+                    <h3 class="fw-bold mb-0 mt-1">@(stats.ContainsKey("TotalBooks") ? stats["TotalBooks"] : 0)</h3>
+                </div>
+                <div class="bg-primary-subtle text-primary rounded-3 p-3 fs-3">
+                    <i class="bi bi-journal-bookmark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-bold text-uppercase">Thể loại sách</span>
+                    <h3 class="fw-bold mb-0 mt-1">@(stats.ContainsKey("TotalCategories") ? stats["TotalCategories"] : 0)</h3>
+                </div>
+                <div class="bg-success-subtle text-success rounded-3 p-3 fs-3">
+                    <i class="bi bi-tags"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-bold text-uppercase">Độc giả đăng ký</span>
+                    <h3 class="fw-bold mb-0 mt-1">@(stats.ContainsKey("TotalUsers") ? stats["TotalUsers"] : 0)</h3>
+                </div>
+                <div class="bg-info-subtle text-info rounded-3 p-3 fs-3">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-bold text-uppercase">Sách đang được mượn</span>
+                    <h3 class="fw-bold mb-0 mt-1">@(stats.ContainsKey("ActiveBorrows") ? stats["ActiveBorrows"] : 0)</h3>
+                </div>
+                <div class="bg-warning-subtle text-warning rounded-3 p-3 fs-3">
+                    <i class="bi bi-arrow-left-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="row g-4 mb-5">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <h5 class="fw-bold mb-4">Tỷ lệ đầu sách theo Thể loại</h5>
+            <div style="height: 300px; position: relative;">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <h5 class="fw-bold mb-4">Thống kê Tình trạng mượn trả sách</h5>
+            <div style="height: 300px; position: relative;">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activities -->
+<div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+    <h5 class="fw-bold mb-4"><i class="bi bi-activity text-primary me-2"></i> Nhật ký hoạt động gần đây</h5>
+    @if (!activities.Any())
+    {
+        <div class="text-center py-4 text-muted">
+            <p class="mb-0">Chưa có giao dịch hoặc hoạt động nào được ghi nhận gần đây.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Hoạt động</th>
+                        <th>Người thực hiện</th>
+                        <th>Nội dung chi tiết</th>
+                        <th>Thời gian</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (dynamic item in activities)
+                    {
+                        <tr>
+                            <td>
+                                @if (item.Type == "Borrow")
+                                {
+                                    <span class="badge bg-primary-subtle text-primary border border-primary px-2.5 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.65rem;">Ghi mượn</span>
+                                }
+                                else if (item.Type == "Return")
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success px-2.5 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.65rem;">Ghi trả</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info-subtle text-info border border-info px-2.5 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.65rem;">Đăng ký mới</span>
+                                }
+                            </td>
+                            <td class="fw-bold text-dark">@item.User</td>
+                            <td class="text-muted small">@item.Detail</td>
+                            <td class="small text-secondary font-monospace">@item.Time.ToString("yyyy-MM-dd HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        $(document).ready(function() {
+            var categoryLabels = @Html.Raw(Json.Serialize(categoryStats.Keys));
+            var categoryData = @Html.Raw(Json.Serialize(categoryStats.Values));
+            
+            var ctxCat = document.getElementById('categoryChart').getContext('2d');
+            new Chart(ctxCat, {
+                type: 'doughnut',
+                data: {
+                    labels: categoryLabels,
+                    datasets: [{
+                        data: categoryData,
+                        backgroundColor: [
+                            '#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                font: { family: 'Plus Jakarta Sans', weight: '600' }
+                            }
+                        }
+                    }
+                }
+            });
+
+            var rawStatusLabels = @Html.Raw(Json.Serialize(statusStats.Keys));
+            var statusData = @Html.Raw(Json.Serialize(statusStats.Values));
+            
+            // Translate status keys to Vietnamese for chart presentation
+            var statusLabels = rawStatusLabels.map(function(label) {
+                if (label === 'Borrowed') return 'Đang mượn';
+                if (label === 'Returned') return 'Đã trả';
+                if (label === 'Overdue') return 'Quá hạn';
+                return label;
+            });
+            
+            var ctxStatus = document.getElementById('statusChart').getContext('2d');
+            new Chart(ctxStatus, {
+                type: 'bar',
+                data: {
+                    labels: statusLabels,
+                    datasets: [{
+                        label: 'Số giao dịch',
+                        data: statusData,
+                        backgroundColor: '#4f46e5',
+                        borderRadius: 8,
+                        maxBarThickness: 50
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

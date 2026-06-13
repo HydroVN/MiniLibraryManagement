@@ -1,0 +1,60 @@
+@model IEnumerable<MiniLibraryManagement.Models.Publisher>
+@{
+    ViewData["Title"] = "Quản lý Nhà xuất bản";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="text-muted mb-0">Quản lý các nhà xuất bản và thông tin liên hệ trong hệ thống.</p>
+    <a asp-action="Create" class="btn btn-primary btn-primary-custom rounded-pill">
+        <i class="bi bi-plus-circle me-1"></i> Thêm nhà xuất bản
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover table-custom align-middle mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">ID</th>
+                    <th style="width: 250px;">Tên nhà xuất bản</th>
+                    <th>Địa chỉ</th>
+                    <th style="width: 180px;">Số điện thoại</th>
+                    <th style="width: 200px;" class="text-center">Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-building fs-1"></i>
+                            <p class="mt-2 mb-0">Không tìm thấy nhà xuất bản nào trong cơ sở dữ liệu.</p>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var publisher in Model)
+                    {
+                        <tr>
+                            <td class="font-monospace fw-bold text-secondary">#@publisher.PublisherId.ToString("D3")</td>
+                            <td class="fw-bold text-dark">@publisher.Name</td>
+                            <td class="text-muted small">@(publisher.Address ?? "Chưa có địa chỉ.")</td>
+                            <td class="text-secondary small">@(publisher.ContactNumber ?? "N/A")</td>
+                            <td class="text-center">
+                                <div class="btn-group gap-1">
+                                    <a asp-action="Edit" asp-route-id="@publisher.PublisherId" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@publisher.PublisherId" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
