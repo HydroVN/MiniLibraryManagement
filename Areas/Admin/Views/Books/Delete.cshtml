@@ -1,0 +1,43 @@
+@model MiniLibraryManagement.Models.Book
+@{
+    ViewData["Title"] = "Xóa sách";
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white max-width-700">
+    <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-danger-subtle text-danger rounded-circle mb-3" style="width: 60px; height: 60px;">
+            <i class="bi bi-exclamation-triangle fs-2"></i>
+        </div>
+        <h4 class="fw-bold text-dark">Xóa đầu sách này?</h4>
+        <p class="text-muted small">Bạn có chắc chắn muốn xóa vĩnh viễn cuốn sách này khỏi danh mục thư viện? Hành động này không thể hoàn tác.</p>
+    </div>
+
+    <div class="row g-3 p-3 bg-light rounded-3 mb-4">
+        <div class="col-sm-3 text-center">
+            <div class="rounded-3 shadow-sm overflow-hidden mx-auto d-flex align-items-center justify-content-center text-white" 
+                 style="width: 80px; height: 112px; background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); font-size: 0.85rem; padding: 5px; text-align: center;">
+                <i class="bi bi-book-half fs-2"></i>
+            </div>
+        </div>
+        <div class="col-sm-9">
+            <h5 class="fw-bold text-dark mb-1">@Model.Title</h5>
+            <p class="mb-2 text-secondary">Tác giả: @Model.Author?.FullName</p>
+            <p class="mb-1 small text-muted"><span class="fw-bold">Mã ISBN:</span> @Model.ISBN</p>
+            <p class="mb-1 small text-muted"><span class="fw-bold">Danh mục:</span> @Model.Category?.Name</p>
+            <p class="mb-0 small text-muted"><span class="fw-bold">Tồn kho hiện có:</span> @Model.Quantity cuốn</p>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="BookId" />
+        
+        <div class="d-flex gap-2 justify-content-center">
+            <button type="submit" class="btn btn-danger py-2 px-4 rounded-3">
+                <i class="bi bi-trash me-1"></i> Đồng ý Xóa
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary py-2 px-4 rounded-3">
+                Hủy bỏ, Giữ lại
+            </a>
+        </div>
+    </form>
+</div>

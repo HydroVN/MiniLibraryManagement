@@ -1,0 +1,38 @@
+@model MiniLibraryManagement.Models.Author
+@{
+    ViewData["Title"] = "Xóa Tác giả";
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white max-width-600">
+    <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-danger-subtle text-danger rounded-circle mb-3" style="width: 60px; height: 60px;">
+            <i class="bi bi-exclamation-triangle fs-2"></i>
+        </div>
+        <h4 class="fw-bold text-dark">Xóa Tác giả?</h4>
+        <p class="text-muted small">Bạn có chắc chắn muốn xóa vĩnh viễn thông tin tác giả này? Hành động này sẽ không thể hoàn tác.</p>
+    </div>
+
+    <div class="p-3 bg-light rounded-3 mb-4">
+        <p class="mb-1 text-muted small fw-bold">HỌ VÀ TÊN TÁC GIẢ</p>
+        <h5 class="fw-bold text-dark mb-3">@Model.FullName</h5>
+        
+        <p class="mb-1 text-muted small fw-bold">NGÀY SINH</p>
+        <p class="text-muted small mb-3">@(Model.BirthDate.HasValue ? Model.BirthDate.Value.ToString("yyyy-MM-dd") : "N/A")</p>
+
+        <p class="mb-1 text-muted small fw-bold">TIỂU SỰ TÓM TẮT</p>
+        <p class="text-muted small mb-0">@(Model.Biography ?? "Chưa có tiểu sử.")</p>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="AuthorId" />
+        
+        <div class="d-flex gap-2 justify-content-center">
+            <button type="submit" class="btn btn-danger py-2 px-4 rounded-3">
+                <i class="bi bi-trash me-1"></i> Đồng ý Xóa
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary py-2 px-4 rounded-3">
+                Hủy bỏ, Giữ lại
+            </a>
+        </div>
+    </form>
+</div>

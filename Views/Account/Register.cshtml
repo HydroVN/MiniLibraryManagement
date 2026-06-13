@@ -1,0 +1,77 @@
+@model MiniLibraryManagement.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<div class="container d-flex justify-content-center align-items-center py-5" style="min-height: 80vh;">
+    <div class="auth-container card-glass p-4 shadow-lg border-0 w-100">
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle mb-3" style="width: 60px; height: 60px;">
+                <i class="bi bi-person-plus fs-2"></i>
+            </div>
+            <h2 class="fw-bold mb-1">Đăng ký thành viên</h2>
+            <p class="text-muted small">Tham gia cộng đồng bạn đọc Thư viện Mini</p>
+        </div>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label fw-bold small text-dark"></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-person-badge"></i></span>
+                    <input asp-for="FullName" class="form-control border-start-0 ps-0" placeholder="Ví dụ: Nguyễn Văn A" required />
+                </div>
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label fw-bold small text-dark"></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-person"></i></span>
+                    <input asp-for="Username" class="form-control border-start-0 ps-0" placeholder="Chọn tên tài khoản đăng nhập" required />
+                </div>
+                <span asp-validation-for="Username" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-bold small text-dark"></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                    <input asp-for="Email" class="form-control border-start-0 ps-0" placeholder="Địa chỉ email nhận thông báo" required />
+                </div>
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-bold small text-dark"></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Password" class="form-control border-start-0 ps-0" placeholder="Mật khẩu dài ít nhất 6 ký tự" required />
+                </div>
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ConfirmPassword" class="form-label fw-bold small text-dark"></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-shield-check"></i></span>
+                    <input asp-for="ConfirmPassword" class="form-control border-start-0 ps-0" placeholder="Nhập lại mật khẩu để xác nhận" required />
+                </div>
+                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 py-2 btn-primary-custom mb-3">
+                <i class="bi bi-person-plus me-1"></i> Tạo tài khoản
+            </button>
+        </form>
+
+        <div class="text-center pt-2 border-top">
+            <p class="small text-muted mb-0">Đã có tài khoản? <a asp-controller="Account" asp-action="Login" class="fw-bold text-decoration-none text-primary">Đăng nhập tại đây</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

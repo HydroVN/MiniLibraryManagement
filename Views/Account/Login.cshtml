@@ -1,0 +1,58 @@
+@model MiniLibraryManagement.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="container d-flex justify-content-center align-items-center py-5" style="min-height: 75vh;">
+    <div class="auth-container card-glass p-4 shadow-lg border-0 w-100">
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle mb-3" style="width: 60px; height: 60px;">
+                <i class="bi bi-box-arrow-in-right fs-2"></i>
+            </div>
+            <h2 class="fw-bold mb-1">Đăng nhập tài khoản</h2>
+            <p class="text-muted small">Đăng nhập để xem danh mục và lịch sử mượn sách</p>
+        </div>
+
+        <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="UsernameOrEmail" class="form-label fw-bold small text-dark"></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-person"></i></span>
+                    <input asp-for="UsernameOrEmail" class="form-control border-start-0 ps-0" placeholder="Nhập tên đăng nhập hoặc Email" required />
+                </div>
+                <span asp-validation-for="UsernameOrEmail" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label asp-for="Password" class="form-label fw-bold small text-dark mb-0"></label>
+                    <a asp-controller="Account" asp-action="ForgotPassword" class="small text-decoration-none text-primary">Quên mật khẩu?</a>
+                </div>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Password" class="form-control border-start-0 ps-0" placeholder="Nhập mật khẩu" required />
+                </div>
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4 form-check">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label small text-muted"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 py-2 btn-primary-custom mb-3">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+            </button>
+        </form>
+
+        <div class="text-center pt-2 border-top">
+            <p class="small text-muted mb-0">Chưa có tài khoản? <a asp-controller="Account" asp-action="Register" class="fw-bold text-decoration-none text-primary">Đăng ký tại đây</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,38 @@
+@model MiniLibraryManagement.Models.Category
+@{
+    ViewData["Title"] = "Chỉnh sửa Danh mục";
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white max-width-600">
+    <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-pencil-square text-primary me-2"></i> Chỉnh sửa Danh mục</h4>
+    
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small" role="alert"></div>
+        <input type="hidden" asp-for="CategoryId" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label fw-bold small text-dark"></label>
+            <input asp-for="Name" class="form-control" required />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Description" class="form-label fw-bold small text-dark"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger small"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-primary-custom">
+                <i class="bi bi-save me-1"></i> Lưu thay đổi
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                Hủy bỏ
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
