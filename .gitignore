@@ -1,0 +1,35 @@
+## Build outputs
+bin/
+obj/
+
+## User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+
+## Visual Studio cache and settings
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.opensdf
+*.sdf
+*.sublime-project
+*.sublime-workspace
+
+## OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## Local settings/secrets
+appsettings.Development.json
+
+## Database files
+*.mdf
+*.ldf
+*.db
+*.sqlite
